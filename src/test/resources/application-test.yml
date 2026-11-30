@@ -14,6 +14,9 @@ app:
     topic:
       recovery-evaluation: dev.recovery.evaluation.event
       evaluation-dlq: dev.evaluation.dlq.event
+    poll:
+      timeout: 500ms
+      max-empty-polls: 3
   csv:
     bucket: ""
     path: "dummy"
