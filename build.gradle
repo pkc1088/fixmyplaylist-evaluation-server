@@ -67,10 +67,21 @@ dependencies {
 	// log
 	implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
 
+	// TestContainer
+	testImplementation platform('org.testcontainers:testcontainers-bom:2.0.2')
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+	testImplementation 'org.testcontainers:testcontainers-mysql'
+	testImplementation 'org.testcontainers:testcontainers-kafka' // TestContainer - Kafka
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+
 	// codex mock
 	mockitoAgent('org.mockito:mockito-core') {
 		transitive = false
 	}
+}
+
+ext {
+	set('testcontainers.version', '2.0.2')
 }
 
 tasks.named('test') {
