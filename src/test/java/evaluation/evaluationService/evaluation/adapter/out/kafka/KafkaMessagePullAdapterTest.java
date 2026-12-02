@@ -37,7 +37,7 @@ class KafkaMessagePullAdapterTest {
 
     @BeforeEach
     void setUp() {
-        adapter = new KafkaMessagePullAdapter(consumerFactory, new ObjectMapper(), "events");
+        adapter = new KafkaMessagePullAdapter(consumerFactory, new ObjectMapper(), "events", Duration.ofSeconds(3), 3);
     }
 
     @Test
